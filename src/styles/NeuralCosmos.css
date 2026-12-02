@@ -1,0 +1,113 @@
+.neural-cosmos {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      #16080c 0%,
+      #080608 48%,
+      #030303 100%
+    );
+}
+
+.neural-cosmos canvas {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.cosmos-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+  z-index: 1;
+  will-change: opacity;
+}
+
+.cosmos-glow-red {
+  width: 420px;
+  height: 420px;
+  left: -180px;
+  top: 15%;
+  background: rgba(150, 0, 30, 0.16);
+  opacity: 0.8;
+}
+
+.cosmos-glow-gold {
+  width: 360px;
+  height: 360px;
+  right: -170px;
+  bottom: 5%;
+  background: rgba(190, 120, 20, 0.11);
+  opacity: 0.7;
+}
+
+.cosmos-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 25%,
+    rgba(0, 0, 0, 0.38) 100%
+  );
+}
+
+.cosmos-noise {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+.cosmos-fallback {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 25% 40%, #300b13, transparent 40%),
+    radial-gradient(circle at 75% 60%, #261707, transparent 35%),
+    #050505;
+}
+
+.portfolio-content {
+  position: relative;
+  z-index: 5;
+  min-height: 100vh;
+  background: transparent;
+}
+
+@media (max-width: 768px) {
+  .cosmos-glow-red,
+  .cosmos-glow-gold {
+    filter: blur(75px);
+    opacity: 0.45;
+  }
+
+  .cosmos-glow-red {
+    width: 260px;
+    height: 260px;
+  }
+
+  .cosmos-glow-gold {
+    width: 220px;
+    height: 220px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cosmos-glow {
+    animation: none !important;
+  }
+}
