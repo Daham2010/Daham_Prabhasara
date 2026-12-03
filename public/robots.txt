@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://daham.dev/sitemap.xml
+Sitemap: https://daham-prabhasara.vercel.app/sitemap.xml
